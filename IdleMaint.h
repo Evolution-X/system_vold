@@ -43,6 +43,7 @@ namespace internal {
 enum class PathTypes {
     kMountPoint = 1,
     kBlkDevice,
+    kF2fsBlkDevice,
 };
 
 void addFromVolumeManager(std::list<std::string>* paths, PathTypes path_type);
