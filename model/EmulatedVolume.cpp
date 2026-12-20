@@ -17,6 +17,7 @@
 #include "EmulatedVolume.h"
 
 #include "AppFuseUtil.h"
+#include "SdcardfsMigration.h"
 #include "Utils.h"
 #include "VolumeBase.h"
 #include "VolumeManager.h"
@@ -510,6 +511,11 @@ status_t EmulatedVolume::doMount() {
         // All mounts where successful, disable scope guards
         sdcardfs_guard.Disable();
         fuse_guard.Disable();
+
+        // Adopted storage never had files from another kernel's internal storage
+        if (mLabel == "emulated") {
+            MigrateSdcardfsOwners(volumeRoot, user_id);
+        }
     }
 
     return OK;
