@@ -141,6 +141,7 @@ cc_library_static {
         "NvmeDeviceUtils.cpp",
         "Process.cpp",
         "RandUtils.cpp",
+        "SdcardfsMigration.cpp",
         "Utils.cpp",
         "VendorVoldNativeService.cpp",
         "VerityFecReporter.cpp",
